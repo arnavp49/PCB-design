@@ -1,0 +1,19 @@
+# Local KiCad state and recovery files
+*.kicad_prl
+*.lck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.bak
+_autosave-*
+*-backups/
+.history/
+fp-info-cache
+sym-info-cache
+
+# Windows files and local credentials
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+*.pem
+*.key
