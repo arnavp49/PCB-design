@@ -19,12 +19,33 @@ function Run-KiCad {
     }
 }
 
+function Get-ProjectAssets {
+    param([string]$Folder)
+
+    foreach ($item in Get-ChildItem -LiteralPath $Folder -Force) {
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            continue
+        }
+        if ($item.PSIsContainer) {
+            if ($item.Name -notmatch '^(\.|_autosave-)|-backups$' -and
+                $item.Name -notin @('exports', 'gerbers')) {
+                Get-ProjectAssets -Folder $item.FullName
+            }
+            continue
+        }
+        if ($item.Name -notlike '_autosave-*' -and (
+            $item.Extension -in @('.kicad_sch', '.kicad_sym', '.kicad_mod', '.kicad_dru',
+                '.kicad_wks', '.step', '.stp', '.wrl') -or
+            $item.Name -in @('fp-lib-table', 'sym-lib-table'))) {
+            $item
+        }
+    }
+}
+
 $temporaryPath = $null
+$callerPath = (Get-Location).Path
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    if ($Project -notmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]*$' -or $Project -match '[ .]$') {
-        throw 'Enter a project folder name, for example 01-ds18b20. Use quotes if it contains spaces.'
-    }
     if (!(Get-Command git -ErrorAction SilentlyContinue)) {
         throw 'Git for Windows was not found. Open a new terminal after installing it.'
     }
@@ -43,26 +64,81 @@ try {
         throw 'Git already has staged changes. Run git status and finish that commit first.'
     }
 
-    $projectPath = Join-Path $repoRoot $Project
-    $projectFolder = Get-Item -LiteralPath $projectPath
+    $isPath = $Project -match '[\\/]'
+    if ($isPath) {
+        $sourcePath = $Project
+        if (![IO.Path]::IsPathRooted($sourcePath)) {
+            $sourcePath = Join-Path $callerPath $sourcePath
+        }
+    } else {
+        $sourcePath = Join-Path $repoRoot $Project
+    }
+    $projectFolder = Get-Item -LiteralPath $sourcePath
     if (!$projectFolder.PSIsContainer -or ($projectFolder.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-        throw 'Use a regular project folder inside the repository.'
+        throw 'Use a regular folder containing your saved KiCad project.'
     }
-    if (Test-Path -LiteralPath (Join-Path $projectPath '.git')) {
-        throw 'This project is itself a Git repository. Copy the project files into a new folder without its .git directory.'
+    $Project = $projectFolder.Name
+    if ($Project -notmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]*$' -or $Project -match '[ .]$') {
+        throw 'Use a project folder name made of letters, numbers, spaces, dots, underscores, or hyphens.'
     }
-    $boards = @(Get-ChildItem -LiteralPath $projectPath -File -Filter '*.kicad_pcb' |
+    $projectPath = [IO.Path]::GetFullPath((Join-Path $repoRoot $Project))
+    $sourcePath = $projectFolder.FullName
+    $boards = @(Get-ChildItem -LiteralPath $sourcePath -File -Filter '*.kicad_pcb' |
         Where-Object { $_.Name -notlike '_autosave-*' })
     if ($boards.Count -ne 1) {
         throw 'Put one saved KiCad PCB in the project folder.'
     }
     $board = $boards[0]
-    $schematic = Join-Path $projectPath ($board.BaseName + '.kicad_sch')
-    $projectFile = Join-Path $projectPath ($board.BaseName + '.kicad_pro')
+    $schematic = Join-Path $sourcePath ($board.BaseName + '.kicad_sch')
+    $projectFile = Join-Path $sourcePath ($board.BaseName + '.kicad_pro')
     foreach ($file in @($schematic, $projectFile)) {
         if (!(Test-Path -LiteralPath $file -PathType Leaf)) {
             throw "Missing $file. Save the PCB, schematic, and project file together with the same base name."
         }
+    }
+    if (Test-Path -LiteralPath $projectPath) {
+        $destinationFolder = Get-Item -LiteralPath $projectPath
+        if (!$destinationFolder.PSIsContainer -or
+            ($destinationFolder.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            (Test-Path -LiteralPath (Join-Path $projectPath '.git'))) {
+            throw 'The destination must be a regular project folder in the portfolio repository.'
+        }
+    }
+    if ($sourcePath -ne $projectPath) {
+        if (Test-Path -LiteralPath $projectPath) {
+            $existingBoards = @(Get-ChildItem -LiteralPath $projectPath -File -Filter '*.kicad_pcb' |
+                Where-Object { $_.Name -notlike '_autosave-*' -and $_.Name -ne $board.Name })
+            if ($existingBoards.Count) {
+                throw "A different PCB already exists in '$Project'. Rename the source folder before publishing."
+            }
+        }
+        $sourceRoot = $sourcePath.TrimEnd([char]92, [char]47) + [IO.Path]::DirectorySeparatorChar
+        $assets = @($board, (Get-Item -LiteralPath $projectFile))
+        $assets += @(Get-ProjectAssets -Folder $sourcePath)
+        New-Item -ItemType Directory -Path $projectPath -Force | Out-Null
+        foreach ($asset in $assets) {
+            $relativePath = $asset.FullName.Substring($sourceRoot.Length)
+            $destination = Join-Path $projectPath $relativePath
+            $destinationParent = Split-Path -Parent $destination
+            $parent = $destinationParent
+            while ($parent -ne $projectPath) {
+                if ((Test-Path -LiteralPath $parent) -and
+                    ((Get-Item -LiteralPath $parent -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw "Copy assets into a regular folder at '$parent'."
+                }
+                $parent = Split-Path -Parent $parent
+            }
+            if (Test-Path -LiteralPath $destination) {
+                $existing = Get-Item -LiteralPath $destination -Force
+                if ($existing.PSIsContainer -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw "Copy assets into a regular file at '$destination'."
+                }
+            }
+            New-Item -ItemType Directory -Path $destinationParent -Force | Out-Null
+            Copy-Item -LiteralPath $asset.FullName -Destination $destination -Force
+        }
+        $board = Get-Item -LiteralPath (Join-Path $projectPath $board.Name)
+        $schematic = Join-Path $projectPath ($board.BaseName + '.kicad_sch')
     }
 
     $installedCli = Join-Path $env:ProgramFiles 'KiCad\10.0\bin\kicad-cli.exe'
@@ -104,7 +180,7 @@ try {
     Run-KiCad pcb export pdf -o (Join-Path $temporaryPath 'pcb-layout.pdf') --layers $layoutLayers $board.FullName
     Run-KiCad sch export bom -o (Join-Path $temporaryPath 'bom.csv') $schematic
     Run-KiCad pcb export glb -o (Join-Path $temporaryPath 'model.glb') $board.FullName
-    Run-KiCad pcb render -o (Join-Path $temporaryPath 'pcb-3d-render.png') --width 1440 --height 1000 $board.FullName
+    Run-KiCad pcb render -o (Join-Path $temporaryPath 'pcb-3d-render.png') --width 1920 --height 1080 $board.FullName
     Run-KiCad pcb export gerbers --layers $gerberLayers -o ($fabrication + '/') $board.FullName
     Run-KiCad pcb export drill --excellon-separate-th -o ($fabrication + '/') $board.FullName
 
@@ -129,6 +205,31 @@ try {
         }
         Copy-Item -LiteralPath (Join-Path $temporaryPath $artifact) -Destination $destination -Force
     }
+    $gerbers = Join-Path $exports 'gerbers'
+    if (Test-Path -LiteralPath $gerbers) {
+        $item = Get-Item -LiteralPath $gerbers
+        if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw 'The Gerber export destination must be a regular folder.'
+        }
+    }
+    New-Item -ItemType Directory -Path $gerbers -Force | Out-Null
+    foreach ($file in $fabricationFiles) {
+        $destination = Join-Path $gerbers $file.Name
+        if (Test-Path -LiteralPath $destination) {
+            $item = Get-Item -LiteralPath $destination
+            if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw "Use a regular file for '$destination'."
+            }
+        }
+        Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+    }
+    $gerberExtensions = @('.gbr', '.gbrjob', '.drl', '.gtl', '.gbl', '.gtp', '.gbp',
+        '.gto', '.gbo', '.gts', '.gbs', '.gm1')
+    Get-ChildItem -LiteralPath $gerbers -File |
+        Where-Object { ($_.Extension -in $gerberExtensions -or $_.Extension -match '^\.g\d+$') -and
+            $_.Name.StartsWith($board.BaseName + '-', [StringComparison]::OrdinalIgnoreCase) -and
+            $_.Name -notin $fabricationFiles.Name } |
+        ForEach-Object { Remove-Item -LiteralPath $_.FullName }
 
     $readme = Join-Path $projectPath 'README.md'
     if (!(Test-Path -LiteralPath $readme)) {
@@ -141,9 +242,20 @@ try {
             '- [PCB layout PDF](exports/pcb-layout.pdf)'
             '- [Bill of materials](exports/bom.csv)'
             '- [3D model](exports/model.glb)'
+            '- [Individual Gerber and drill files](exports/gerbers)'
             '- [Gerbers and drill files](exports/gerbers.zip)'
             ''
-            'Add a short description, a build status, and one thing you learned here.'
+            '## Components used'
+            ''
+            '<!-- List the key components and what they do. -->'
+            ''
+            '## What I learned'
+            ''
+            '<!-- Describe one thing you learned while designing this board. -->'
+            ''
+            '## Build status'
+            ''
+            '<!-- Describe the current fabrication and testing status. -->'
         ) | Set-Content -LiteralPath $readme -Encoding UTF8
     }
 
