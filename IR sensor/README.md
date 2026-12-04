@@ -1,22 +1,39 @@
-﻿# IR sensor
+# IR Reflective Sensor Module
 
-![3D preview of the board](exports/pcb-3d-render.png)
+| Front · Component side | Back · Solder side |
+| --- | --- |
+| ![IR Reflective Sensor Module, front view](exports/pcb-front.png) | ![IR Reflective Sensor Module, back view](exports/pcb-back.png) |
 
-- [Schematic PDF](exports/schematic.pdf)
-- [PCB layout PDF](exports/pcb-layout.pdf)
-- [Bill of materials](exports/bom.csv)
-- [3D model](exports/model.glb)
-- [Individual Gerber and drill files](exports/gerbers)
-- [Gerbers and drill files](exports/gerbers.zip)
+| Project details | |
+| --- | --- |
+| Design tool | KiCad 10 |
+| Hardware | Revision A |
+| Build status | Design published. Fabrication and testing undocumented. |
 
-## Components used
+## Overview
 
-<!-- List the key components and what they do. -->
+An IR emitter points outward alongside a receiver. The LM358 compares the receiver signal with the threshold set by a 10 kΩ trimmer. The output goes to the three-pin header and an onboard indicator LED.
 
-## What I learned
+The optical parts and right-angle header overhang the board edge. The layout uses a 0.50 mm power rail and vias where traces switch copper layers.
 
-<!-- Describe one thing you learned while designing this board. -->
+## J1 pinout
 
-## Build status
+| Pin | Signal |
+| --- | --- |
+| 1 | +5 V |
+| 2 | GND |
+| 3 | OUT |
 
-<!-- Describe the current fabrication and testing status. -->
+## Design files and exports
+
+| File | Contents |
+| --- | --- |
+| [KiCad project](IR%20sensor.kicad_pro) | Open this file in KiCad 10 |
+| [Editable schematic](IR%20sensor.kicad_sch) · [Schematic PDF](exports/schematic.pdf) | Circuit diagram |
+| [Editable PCB](IR%20sensor.kicad_pcb) · [Layout PDF](exports/pcb-layout.pdf) | Placement and routing |
+| [BOM](exports/bom.csv) · [3D model](exports/model.glb) | Parts list and board model |
+| [Gerber and drill folder](exports/gerbers/) · [Fabrication ZIP](exports/gerbers.zip) | Individual files and packaged download |
+
+## Reference
+
+Based on the [ElectroTech CC IR sensor tutorial](https://youtu.be/rHwkqxUNwRY). The PCB was routed independently.
