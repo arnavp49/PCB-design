@@ -17,3 +17,7 @@ Desktop.ini
 .env.*
 *.pem
 *.key
+
+# Local publishing scripts
+/publish.cmd
+/publish.ps1
