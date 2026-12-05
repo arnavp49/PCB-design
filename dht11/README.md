@@ -31,7 +31,3 @@ The DHT11 measures temperature and relative humidity and sends both readings ove
 | [Editable PCB](dht11.kicad_pcb) · [Layout PDF](exports/pcb-layout.pdf) | Placement and routing |
 | [BOM](exports/bom.csv) · [3D model](exports/model.glb) | Parts list and board model |
 | [Fabrication ZIP](exports/gerbers.zip) | Gerbers and drill files |
-
-## Reference
-
-Based on the [Ampnics DHT11 module tutorial](https://youtu.be/xD-AGrc6yVU).

@@ -33,7 +33,3 @@ This project is intended for low-voltage bench loads.
 | [Editable PCB](Single%20Channel%20relay.kicad_pcb) · [Layout PDF](exports/pcb-layout.pdf) | Placement, routing, and board outline |
 | [BOM](exports/bom.csv) · [3D model](exports/model.glb) · [3D preview](exports/pcb-3d-render.png) | Parts list and board previews |
 | [Gerber and drill files](exports/gerbers/) · [Fabrication ZIP](exports/gerbers.zip) | Individual exports and packaged download |
-
-## Reference
-
-Based on [Ampnics’ relay module tutorial](https://youtu.be/bdG45hS7gh4). This revision has its own placement, routing, and silkscreen.
