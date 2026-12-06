@@ -1,0 +1,8 @@
+"Refs","Value","Footprint","Qty","DNP"
+"C1","100nF","Capacitor_SMD:C_0603_1608Metric","1",""
+"C2","1nF","Capacitor_SMD:C_0603_1608Metric","1",""
+"D1","RED","LED_SMD:LED_0603_1608Metric","1",""
+"J1","Screw_Terminal_01x02","TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm","1",""
+"J2","Conn_01x03_Pin","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","1",""
+"R1","1k","Resistor_SMD:R_0603_1608Metric","1",""
+"U1","ACS712xLCTR-30A","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm","1",""
