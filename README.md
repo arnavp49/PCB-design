@@ -4,6 +4,12 @@ My KiCad 10 projects cover sensors, relay control, and power conversion. Open a 
 
 ## PCB gallery
 
+| **[TB6612FNG Dual DC Motor Driver](DC%20motor%20driver/README.md)** |
+| :---: |
+| [![Front of the TB6612FNG motor driver](DC%20motor%20driver/exports/pcb-front.png)](DC%20motor%20driver/README.md) |
+| Two brushed DC motor channels with separate logic and motor supplies. |
+| Designed / Hardware testing pending |
+
 | **[ACS712 Current Sensor](Current%20Sensor%20module/README.md)** | **[5 V Relay Module](Single%20Channel%20relay/README.md)** |
 | :---: | :---: |
 | [![Front of the ACS712 board with its screw terminal](Current%20Sensor%20module/exports/pcb-front.png)](Current%20Sensor%20module/README.md) | [![Front of the relay board with its relay and screw terminal](Single%20Channel%20relay/exports/pcb-front.png)](Single%20Channel%20relay/README.md) |
@@ -24,6 +30,7 @@ My KiCad 10 projects cover sensors, relay control, and power conversion. Open a 
 
 ## Design decisions
 
+- **TB6612FNG motor driver.** I used ground pours on both layers, with stitching vias beside the driver and its bypass capacitors. [PCB layout](DC%20motor%20driver/exports/pcb-layout.pdf)
 - **ACS712 current sensor.** I used two separate copper pours to connect each screw terminal to its matching pair of IC pads. I checked the mapping against the schematic: J1 pin 1 goes to U1 pads 3 and 4, and J1 pin 2 goes to U1 pads 1 and 2. [PCB layout](Current%20Sensor%20module/exports/pcb-layout.pdf)
 - **5 V relay module.** I moved two vias off the small LED and transistor solder pads, then connected them with short front-copper traces. This kept the back-layer route and moved the open drill holes away from the solder joints. [PCB layout](Single%20Channel%20relay/exports/pcb-layout.pdf)
 - **IR reflective sensor.** I routed the trimmer signal on the back between its plated through-hole pad and a via near the LM358 input. That gave the signal a direct path past the front-layer routing. [PCB layout](IR%20sensor/exports/pcb-layout.pdf)

@@ -1,0 +1,7 @@
+"Refs","Value","Footprint","Qty","DNP"
+"C1","100n","Capacitor_SMD:C_0603_1608Metric","1",""
+"C2","10u","Capacitor_Tantalum_SMD:CP_EIA-3528-12_Kemet-T","1",""
+"C3","100n","Capacitor_SMD:C_0603_1608Metric","1",""
+"J1","Conn_01x08_Pin","Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical","1",""
+"J2","Conn_01x08_Pin","Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical","1",""
+"U1","TB6612FNG","Package_SO:SSOP-24_5.3x8.2mm_P0.65mm","1",""
