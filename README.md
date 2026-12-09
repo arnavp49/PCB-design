@@ -2,6 +2,16 @@
 
 My KiCad 10 projects cover sensors, relay control, and power conversion. Open a board below for its schematic, editable layout, front and back views, and available fabrication files.
 
+## Featured project · USB-to-UART converter
+
+![Annotated PCB showing the USB-C input, CP2102N bridge, and UART header with target reset](USB%20to%20UART%20converter/exports/pcb-callouts.png)
+
+A resistor divider scales the 5 V USB bus voltage for the CP2102N's VBUS sense pin.
+
+**[Explore the PCB in KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Farnavp49%2FPCB-design%2Fblob%2Fmain%2FUSB%2520to%2520UART%2520converter%2FUSB%2520to%2520UART%2520converter.kicad_pcb)** · [Schematic PDF](USB%20to%20UART%20converter/exports/schematic.pdf) · [Project files](USB%20to%20UART%20converter/README.md)
+
+Zoom in on the board, then use the Layers panel to inspect front and back copper.
+
 ## PCB gallery
 
 | Project | Front | Back |
