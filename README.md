@@ -4,35 +4,15 @@ My KiCad 10 projects cover sensors, relay control, and power conversion. Open a 
 
 ## PCB gallery
 
-| **[USB to UART Converter](USB%20to%20UART%20converter/README.md)** |
-| :---: |
-| [![Front of the USB-C to UART converter](USB%20to%20UART%20converter/exports/pcb-front.png)](USB%20to%20UART%20converter/README.md) |
-| CP2102N USB-C bridge with 3.3 V UART and a target reset output. |
-| Designed / Hardware testing pending |
-
-| **[TB6612FNG Dual DC Motor Driver](DC%20motor%20driver/README.md)** |
-| :---: |
-| [![Front of the TB6612FNG motor driver](DC%20motor%20driver/exports/pcb-front.png)](DC%20motor%20driver/README.md) |
-| Two brushed DC motor channels with separate logic and motor supplies. |
-| Designed / Hardware testing pending |
-
-| **[ACS712 Current Sensor](Current%20Sensor%20module/README.md)** | **[5 V Relay Module](Single%20Channel%20relay/README.md)** |
-| :---: | :---: |
-| [![Front of the ACS712 board with its screw terminal](Current%20Sensor%20module/exports/pcb-front.png)](Current%20Sensor%20module/README.md) | [![Front of the relay board with its relay and screw terminal](Single%20Channel%20relay/exports/pcb-front.png)](Single%20Channel%20relay/README.md) |
-| Analog current measurement with a Hall-effect sensor. | Transistor-driven relay with flyback protection. |
-| Designed · Hardware testing pending | Designed · Hardware testing undocumented |
-
-| **[IR Reflective Sensor](IR%20sensor/README.md)** | **[DHT11 Temperature & Humidity Module](dht11/README.md)** |
-| :---: | :---: |
-| [![Front of the IR board with two edge-mounted optical parts](IR%20sensor/exports/pcb-front.png)](IR%20sensor/README.md) | [![Front of the DHT11 board with its sensor and header](dht11/exports/pcb-front.png)](dht11/README.md) |
-| Adjustable threshold for detecting nearby objects. | Digital temperature and humidity readings over one data line. |
-| Designed · Hardware testing undocumented | Designed · Hardware testing undocumented |
-
-| **[AC-to-DC Rectifier](ac-dc-converter/README.md)** |
-| :---: |
-| [![Front of the rectifier board with its diode bridge and filter capacitor](ac-dc-converter/pcb-front.png)](ac-dc-converter/README.md) |
-| Full-wave rectification and capacitor filtering. |
-| Designed · Fabrication pending |
+| Project | Front | Back |
+| --- | :---: | :---: |
+| **[USB to UART Converter](USB%20to%20UART%20converter/README.md)**<br>CP2102N USB-C bridge with 3.3 V UART and a target reset output.<br>Designed / Hardware testing pending | <a href="USB%20to%20UART%20converter/README.md"><img src="USB%20to%20UART%20converter/exports/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="USB%20to%20UART%20converter/README.md"><img src="USB%20to%20UART%20converter/exports/pcb-back.png" alt="Back PCB view" width="200"></a> |
+| **[TB6612FNG Dual DC Motor Driver](DC%20motor%20driver/README.md)**<br>Two brushed DC motor channels with separate logic and motor supplies.<br>Designed / Hardware testing pending | <a href="DC%20motor%20driver/README.md"><img src="DC%20motor%20driver/exports/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="DC%20motor%20driver/README.md"><img src="DC%20motor%20driver/exports/pcb-back.png" alt="Back PCB view" width="200"></a> |
+| **[ACS712 Current Sensor](Current%20Sensor%20module/README.md)**<br>Analog current measurement with a Hall-effect sensor.<br>Designed · Hardware testing pending | <a href="Current%20Sensor%20module/README.md"><img src="Current%20Sensor%20module/exports/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="Current%20Sensor%20module/README.md"><img src="Current%20Sensor%20module/exports/pcb-back.png" alt="Back PCB view" width="200"></a> |
+| **[5 V Relay Module](Single%20Channel%20relay/README.md)**<br>Transistor-driven relay with flyback protection.<br>Designed · Hardware testing undocumented | <a href="Single%20Channel%20relay/README.md"><img src="Single%20Channel%20relay/exports/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="Single%20Channel%20relay/README.md"><img src="Single%20Channel%20relay/exports/pcb-back.png" alt="Back PCB view" width="200"></a> |
+| **[IR Reflective Sensor](IR%20sensor/README.md)**<br>Adjustable threshold for detecting nearby objects.<br>Designed · Hardware testing undocumented | <a href="IR%20sensor/README.md"><img src="IR%20sensor/exports/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="IR%20sensor/README.md"><img src="IR%20sensor/exports/pcb-back.png" alt="Back PCB view" width="200"></a> |
+| **[DHT11 Temperature & Humidity Module](dht11/README.md)**<br>Digital temperature and humidity readings over one data line.<br>Designed · Hardware testing undocumented | <a href="dht11/README.md"><img src="dht11/exports/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="dht11/README.md"><img src="dht11/exports/pcb-back.png" alt="Back PCB view" width="200"></a> |
+| **[AC-to-DC Rectifier](ac-dc-converter/README.md)**<br>Full-wave rectification and capacitor filtering.<br>Designed · Fabrication pending | <a href="ac-dc-converter/README.md"><img src="ac-dc-converter/pcb-front.png" alt="Front PCB view" width="200"></a> | <a href="ac-dc-converter/README.md"><img src="ac-dc-converter/pcb-back.png" alt="Back PCB view" width="200"></a> |
 
 ## Design decisions
 
