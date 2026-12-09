@@ -4,6 +4,12 @@ My KiCad 10 projects cover sensors, relay control, and power conversion. Open a 
 
 ## PCB gallery
 
+| **[USB to UART Converter](USB%20to%20UART%20converter/README.md)** |
+| :---: |
+| [![Front of the USB-C to UART converter](USB%20to%20UART%20converter/exports/pcb-front.png)](USB%20to%20UART%20converter/README.md) |
+| CP2102N USB-C bridge with 3.3 V UART and a target reset output. |
+| Designed / Hardware testing pending |
+
 | **[TB6612FNG Dual DC Motor Driver](DC%20motor%20driver/README.md)** |
 | :---: |
 | [![Front of the TB6612FNG motor driver](DC%20motor%20driver/exports/pcb-front.png)](DC%20motor%20driver/README.md) |
@@ -30,6 +36,7 @@ My KiCad 10 projects cover sensors, relay control, and power conversion. Open a 
 
 ## Design decisions
 
+- **USB-to-UART converter.** I routed the CP2102N with ground pours on both layers and used a voltage divider for its VBUS sense pin. [PCB layout](USB%20to%20UART%20converter/exports/pcb-layout.pdf)
 - **TB6612FNG motor driver.** I used ground pours on both layers, with stitching vias beside the driver and its bypass capacitors. [PCB layout](DC%20motor%20driver/exports/pcb-layout.pdf)
 - **ACS712 current sensor.** I used two separate copper pours to connect each screw terminal to its matching pair of IC pads. I checked the mapping against the schematic: J1 pin 1 goes to U1 pads 3 and 4, and J1 pin 2 goes to U1 pads 1 and 2. [PCB layout](Current%20Sensor%20module/exports/pcb-layout.pdf)
 - **5 V relay module.** I moved two vias off the small LED and transistor solder pads, then connected them with short front-copper traces. This kept the back-layer route and moved the open drill holes away from the solder joints. [PCB layout](Single%20Channel%20relay/exports/pcb-layout.pdf)
