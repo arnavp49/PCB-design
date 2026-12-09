@@ -23,9 +23,3 @@ My KiCad 10 projects cover sensors, relay control, and power conversion. Open a 
 - **IR reflective sensor.** I routed the trimmer signal on the back between its plated through-hole pad and a via near the LM358 input. That gave the signal a direct path past the front-layer routing. [PCB layout](IR%20sensor/exports/pcb-layout.pdf)
 - **DHT11 module.** I used a 10 kΩ pull-up on the DATA line so it stays high when idle. The power LED has its own series resistor and branch. [Schematic](dht11/exports/schematic.pdf)
 - **AC-to-DC rectifier.** I used four diodes for full-wave rectification and a 1,000 µF capacitor across the output to smooth the rectified waveform. [Schematic](ac-dc-converter/schematic.pdf)
-
-### Relay module close-up
-
-| Front · Driver and flyback diode | Back · Relay contact routing |
-| :---: | :---: |
-| ![Front render of the 5 V relay module](Single%20Channel%20relay/exports/pcb-front.png) | ![Back render showing the three wide relay contact traces](Single%20Channel%20relay/exports/pcb-back.png) |
