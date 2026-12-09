@@ -10,7 +10,7 @@ A resistor divider scales the 5 V USB bus voltage for the CP2102N's VBUS sense p
 
 **[Explore the PCB in KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Farnavp49%2FPCB-design%2Fblob%2Fmain%2FUSB%2520to%2520UART%2520converter%2FUSB%2520to%2520UART%2520converter.kicad_pcb)** · [Schematic PDF](USB%20to%20UART%20converter/exports/schematic.pdf) · [Project files](USB%20to%20UART%20converter/README.md)
 
-Zoom in on the board, then use the Layers panel to inspect front and back copper.
+KiCanvas opens on the full drawing sheet. Hover over the small PCB near the center-left and scroll up to zoom in. Choose **Front** or **Back** under **Layers > Presets** to inspect one side at a time.
 
 ## PCB gallery
 
