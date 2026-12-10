@@ -31,4 +31,4 @@ USB 5 V feeds the regulator input. A 22.1 kOhm and 47.5 kOhm divider feeds VBUS 
 
 The reviewed board had zero unrouted connections and zero DRC errors. KiCad flagged a small dangling CC2 track and a library mismatch from the intentional J2 silkscreen edit. Hardware testing is pending.
 
-Layout study based on [Ampnics Project 05](https://github.com/ampnics/Project-05). The VBUS sense circuit follows [Silicon Labs' CP2102N datasheet](https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf#page=8).
+The VBUS sense circuit follows [Silicon Labs' CP2102N datasheet](https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf#page=8).
