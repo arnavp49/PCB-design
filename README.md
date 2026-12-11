@@ -1,6 +1,6 @@
 # PCB Design Portfolio
 
-My KiCad 10 projects cover sensors, relay control, and power conversion. Open a board below for its schematic, editable layout, front and back views, and available fabrication files.
+I design PCBs in KiCad and share how each board comes together. Browse the gallery for front and back views, then open a project for its schematic, editable layout, design notes, and available fabrication files.
 
 ## PCB gallery
 
