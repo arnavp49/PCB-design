@@ -2,7 +2,7 @@
 
 **USB-to-UART bridge: WCH CH340C (U2). The ESP32-WROOM-32 (U1) is the microcontroller module.**
 
-The CH340C is the smaller SOIC-16 chip near the USB-C port. It converts USB data to the ESP32's 3.3 V UART for firmware uploads and serial logs. Its integrated clock saves a crystal and two load capacitors compared with the CH340G. DTR and RTS drive the transistor circuit that controls EN and GPIO0 for automatic bootloader entry. [WCH CH340 datasheet](https://datasheet.lcsc.com/lcsc/2304140030_WCH-Jiangsu-Qin-Heng-CH340C_C84681.pdf)
+The CH340C is the smaller SOIC-16 chip near the USB-C port. It converts USB data to the ESP32's 3.3 V UART for firmware uploads and serial logs. Its integrated clock saves a crystal and two load capacitors compared with the CH340G. DTR and RTS drive the transistor circuit that controls EN and GPIO0 for automatic bootloader entry. [WCH CH340 datasheet](https://cdn.sparkfun.com/assets/5/0/a/8/5/CH340DS1.PDF)
 
 | Front | Back |
 | :---: | :---: |
