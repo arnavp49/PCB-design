@@ -1,0 +1,70 @@
+** Drc report for Powerbank.kicad_pcb **
+** Created on 2026-12-13T23:05:15 **
+** Report includes: Errors, Warnings **
+
+** Found 13 DRC violations **
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(115.2500 mm, 103.2500 mm): Zone [/VBAT] on F.Cu, priority 3
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 90.0000 mm): Rectangle on Edge.Cuts
+    @(98.5000 mm, 112.2500 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 90.0000 mm): Rectangle on Edge.Cuts
+    @(106.5000 mm, 99.7500 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 90.0000 mm): Rectangle on Edge.Cuts
+    @(204.0000 mm, 111.0000 mm): Segment of BT1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(105.2500 mm, 91.8700 mm): Segment of J3 on F.Silkscreen
+    @(105.2000 mm, 91.6000 mm): PCB text '5V' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(102.6000 mm, 91.6000 mm): PCB text 'G' on F.Silkscreen
+    @(103.9800 mm, 91.8700 mm): Segment of J3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(123.0000 mm, 110.0000 mm): Segment of BT1 on F.Silkscreen
+    @(123.0150 mm, 110.0113 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(113.9150 mm, 119.0725 mm): Reference field of U1
+    @(112.2000 mm, 117.5000 mm): PCB text 'AP49' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(121.7500 mm, 107.0000 mm): Reference field of R5
+    @(122.2500 mm, 106.7500 mm): Pad 1 [/VBAT] of C8 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(122.0000 mm, 111.0000 mm): Segment of BT1 on F.Silkscreen
+    @(121.7500 mm, 110.6625 mm): Pad 2 [Net-(U1-BAT)] of R5 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(122.0000 mm, 111.0000 mm): Segment of BT1 on F.Silkscreen
+    @(123.7500 mm, 110.7000 mm): Pad 1 [Net-(U1-BAT)] of C7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(123.0000 mm, 110.0000 mm): Segment of BT1 on F.Silkscreen
+    @(123.7500 mm, 110.7000 mm): Pad 1 [Net-(U1-BAT)] of C7 on F.Cu
+[copper_sliver]: Copper sliver (F.Cu)
+    Local override; warning
+
+** Found 0 unconnected pads **
+
+** Found 1 Footprint errors **
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(161.5000 mm, 99.2500 mm): Footprint REF**
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

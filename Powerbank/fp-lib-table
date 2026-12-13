@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "IP5306")(type "KiCad")(uri "${KIPRJMOD}/libs/IP5306.pretty")(options "")(descr "Injoinic IP5306 eSOP8 footprint"))
+  (lib (name "BK-18650-PC4")(type "KiCad")(uri "${KIPRJMOD}/libs/BK-18650-PC4.pretty")(options "")(descr "MPD Dual 18650 Battery Holder footprint"))
+)
