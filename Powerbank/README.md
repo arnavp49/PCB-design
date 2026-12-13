@@ -6,7 +6,7 @@ The IP5306 integrates a 2.1 A synchronous switching charger, a 5 V / 2.4 A boost
 
 | Front | Back |
 | :---: | :---: |
-| <img src="exports/pcb-front.png" alt="Front of the IP5306 2x18650 Power Bank PCB" width="440"> | <img src="exports/pcb-back.png" alt="Back of the IP5306 2x18650 Power Bank PCB" width="440"> |
+| <img src="exports/pcb-front.png?v=2" alt="Front of the IP5306 2x18650 Power Bank PCB" width="440"> | <img src="exports/pcb-back.png?v=2" alt="Back of the IP5306 2x18650 Power Bank PCB" width="440"> |
 
 ## Hardware
 
