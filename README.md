@@ -6,6 +6,7 @@ I design PCBs in KiCad and share how each board comes together. Browse the galle
 
 | Project | Front | Back |
 | --- | :---: | :---: |
+| **[XL6009 DC-DC Boost Converter](DC-DC%20Boost%20converter/README.md)**<br>400 kHz, 4 A adjustable step-up<br>converter (`5–32 V` in).<br>Designed / Hardware testing pending | <a href="DC-DC%20Boost%20converter/README.md"><img src="DC-DC%20Boost%20converter/exports/pcb-front.png" alt="Front PCB view" width="330"></a> | <a href="DC-DC%20Boost%20converter/README.md"><img src="DC-DC%20Boost%20converter/exports/pcb-back.png" alt="Back PCB view" width="330"></a> |
 | **[IP5306 2×18650 Power Bank](Powerbank/README.md)**<br>USB-C 2.1 A charger and 5 V / 2.4 A<br>boost converter for two 18650 cells.<br>Designed / Hardware testing pending | <a href="Powerbank/README.md"><img src="Powerbank/exports/pcb-front.png?v=2" alt="Front PCB view" width="330"></a> | <a href="Powerbank/README.md"><img src="Powerbank/exports/pcb-back.png?v=2" alt="Back PCB view" width="330"></a> |
 | **[ESP32-WROOM-32 Dev Board](ESP32%20Wroom%2032%20dev%20board/README.md)**<br>USB-C programming with CH340C.<br>Designed / Hardware testing pending | <a href="ESP32%20Wroom%2032%20dev%20board/README.md"><img src="ESP32%20Wroom%2032%20dev%20board/exports/pcb-front.png" alt="Front PCB view" width="330"></a> | <a href="ESP32%20Wroom%2032%20dev%20board/README.md"><img src="ESP32%20Wroom%2032%20dev%20board/exports/pcb-back.png" alt="Back PCB view" width="330"></a> |
 | **[USB to UART Converter](USB%20to%20UART%20converter/README.md)**<br>CP2102N USB-C bridge with<br>3.3 V UART and a target reset output.<br>Designed / Hardware testing pending | <a href="USB%20to%20UART%20converter/README.md"><img src="USB%20to%20UART%20converter/exports/pcb-front.png" alt="Front PCB view" width="330"></a> | <a href="USB%20to%20UART%20converter/README.md"><img src="USB%20to%20UART%20converter/exports/pcb-back.png" alt="Back PCB view" width="330"></a> |
@@ -17,6 +18,8 @@ I design PCBs in KiCad and share how each board comes together. Browse the galle
 | **[AC-to-DC Rectifier](ac-dc-converter/README.md)**<br>Full-wave rectification<br>and capacitor filtering.<br>Designed · Fabrication pending | <a href="ac-dc-converter/README.md"><img src="ac-dc-converter/pcb-front.png" alt="Front PCB view" width="330"></a> | <a href="ac-dc-converter/README.md"><img src="ac-dc-converter/pcb-back.png" alt="Back PCB view" width="330"></a> |
 
 ## Design decisions
+
+- **XL6009 DC-DC boost converter.** I routed the `VIN`, `SW`, and `VOUT` power paths at `1.0 mm` with `0.90 / 0.60 mm` vias and kept the sensitive `FB` feedback trace short at `0.5 mm` away from the `33 µH` inductor, with `GND` pours on both layers. [Open PCB in KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Farnavp49%2FPCB-design%2Fblob%2Fmain%2FDC-DC%2520Boost%2520converter%2FDC-DC%2520Boost%2520converter.kicad_pcb)
 
 - **IP5306 2×18650 power bank.** I poured dedicated front-copper zones for the high-current `VBUS`, `SW`, `BAT`, `VBAT`, and `PWR_VOUT` paths, kept `B.Cu` as an almost unbroken ground plane with only the `KEY` button trace crossing it, and added 5 thermal vias under the IP5306 exposed pad. [Open PCB in KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2Farnavp49%2FPCB-design%2Fblob%2Fmain%2FPowerbank%2FPowerbank.kicad_pcb)
 

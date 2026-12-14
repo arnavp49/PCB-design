@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "XL6009")(type "KiCad")(uri "${KIPRJMOD}/libs/XL6009.kicad_sym")(options "")(descr "XLSEMI XL6009 Boost Converter IC"))
+)
